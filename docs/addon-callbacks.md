@@ -30,7 +30,7 @@ Signed/unsigned fields preserve exact width and negative sentinels, reject wrong
 
 The filter is an exact **name**, not a native instance identity: callbacks from multiple same-name instances may appear in one capture. Only the normal callback entry point is observed; callbacks using other paths are outside scope. Observation continues until Stop, context cancellation or unload; it still cannot establish complete activity across other callback paths.
 
-The existing native profile remains mandatory: installation stamp `2026.10.16.0000.0000`, Dalamud `15.0.3.9`, ClientStructs SHA-256 `f5a2c68ccecd3e199bda572050e98902b2e7594066c95dc7826c2d4297cd0564`. Generated types and matching installation stamp/hash do not independently certify the running binary or hook compatibility.
+An accepted exact native profile remains mandatory; see the [shared compatibility table](phase-2.md#compatibility-evidence-and-limitations). Candidate profiles stay blocked until their native layouts and callback lifecycle pass live validation. Generated types and matching installation stamp/hash do not independently certify the running binary or hook compatibility.
 
 ## Lifecycle / bounds
 

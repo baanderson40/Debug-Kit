@@ -18,9 +18,13 @@ Version 0.2.0 adds eight tools to the two existing inspectors. All implementatio
 
 ## Compatibility evidence and limitations
 
-Native reads require installation stamp `2026.11.03.0000.0000`, Dalamud `15.0.4.0`, and FFXIVClientStructs SHA-256 `28488f18ad05fdcd12373a83756eab275c291b09c6af061ef7f846aa06a36e29` (FFXIVClientStructs `7.57.0.9480`).
+Native compatibility profiles are exact tuples; mixed versions/hashes are rejected.
 
-The installed game version file and current development assembly versions/hash were inspected locally on 2026-11-11. The stamp is read from the fixed `ffxivgame.ver` file beside the running executable, using bounded input; paths are never exported. It is installation evidence, **not independent proof of running code/layout correctness**. Missing/read-failed/mismatched evidence yields `UnsupportedBuild`, with no bypass.
+| Game installation stamp | Dalamud | FFXIVClientStructs | Assembly SHA-256 |
+| --- | --- | --- | --- |
+| `2026.11.25.0000.0000` | `15.0.4.2` | `7.58.1.9524` | `2aaf96e82fb0e68f51ceddb6a8efc09c5f0f69b68e3ce647de1b95acbdfde6d4` |
+
+This exact profile was verified against the installed assemblies on 2026-12-02. Findings review reports no affected first-party callers for the intervening native signature changes. **Live addon/inventory and callback lifecycle validation remains pending.** The stamp is read from the fixed `ffxivgame.ver` file beside the running executable, using bounded input; paths are never exported. It is installation evidence, **not independent proof of running code/layout correctness**. Missing/read-failed/mismatched evidence yields `UnsupportedBuild`, with no bypass. Mixed or unknown tuples remain rejected.
 
 Matching is deliberately labeled **ExperimentalMatched**. Every native capture additionally checks authorization frozen when queued from the session checkbox (default enabled per user request). Disabling the checkbox blocks new native requests, not requests already authorized; Cancel stops existing Debug Kit work. No in-game safety/performance certification is claimed. A changed profile requires code/layout review and live testing, not a looser match or manual checkbox override.
 

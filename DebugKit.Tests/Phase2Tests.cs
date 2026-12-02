@@ -410,6 +410,13 @@ internal static class Phase2Tests
         Check(NativeCompatibility.Matches(NativeCompatibility.GameBuild, NativeCompatibility.DalamudVersion, NativeCompatibility.StructsHash));
         Check(!NativeCompatibility.Matches("2026.10.16.0000.0000", NativeCompatibility.DalamudVersion, NativeCompatibility.StructsHash));
         Check(!NativeCompatibility.Matches(NativeCompatibility.GameBuild, "15.0.3.9", NativeCompatibility.StructsHash));
+        const string previousGame = "2026.11.03.0000.0000";
+        const string previousDalamud = "15.0.4.0";
+        const string previousHash = "28488f18ad05fdcd12373a83756eab275c291b09c6af061ef7f846aa06a36e29";
+        Check(!NativeCompatibility.Matches(previousGame, previousDalamud, previousHash));
+        Check(!NativeCompatibility.Matches(previousGame, NativeCompatibility.DalamudVersion, previousHash));
+        Check(!NativeCompatibility.Matches(NativeCompatibility.GameBuild, previousDalamud, NativeCompatibility.StructsHash));
+        Check(!NativeCompatibility.Matches(previousGame, NativeCompatibility.DalamudVersion, NativeCompatibility.StructsHash));
         Check(!NativeCompatibility.Matches(NativeCompatibility.GameBuild, "16.0.0.0", NativeCompatibility.StructsHash));
         Check(!NativeCompatibility.Matches(NativeCompatibility.GameBuild, NativeCompatibility.DalamudVersion, "wrong hash"));
         Check(!NativeCompatibility.Matches(null, null, null));
@@ -418,7 +425,7 @@ internal static class Phase2Tests
     {
         Equal("Unavailable", NativeCompatibility.SafeBuild("C:\\private\\path"));
         Equal("Unavailable", NativeCompatibility.SafeBuild(NativeCompatibility.GameBuild + "\n"));
-        var p = Provenance.Create("0.2.0.0", "15.0.3.9", NativeCompatibility.GameBuild, "arbitrary secret");
+        var p = Provenance.Create("0.2.0.0", NativeCompatibility.DalamudVersion, NativeCompatibility.GameBuild, "arbitrary secret");
         Equal(NativeCompatibility.GameBuild, p.GameBuild); Equal("Unsupported", p.NativeProfile);
     }
     private static void NativeBlocked()

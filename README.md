@@ -56,11 +56,7 @@ See [Phase 2 details and validation](docs/phase-2.md). Reports use envelope form
 
 ### Experimental native readers
 
-Addon and inventory tools are **not live-certified by the coding agent**. User-provided successful checks are recorded in validation docs, not treated as general memory-safety certification. The session native-read checkbox defaults enabled per user request; it can be disabled and does not reset after queueing. Every request freezes its authorization and must still match this exact source-reviewed baseline:
-
-- Installation stamp `2026.10.16.0000.0000`.
-- Dalamud `15.0.3.9`.
-- FFXIVClientStructs SHA-256 `28488f18ad05fdcd12373a83756eab275c291b09c6af061ef7f846aa06a36e29`.
+Addon and inventory tools are **not live-certified by the coding agent**. User-provided successful checks are recorded in validation docs, not treated as general memory-safety certification. The session native-read checkbox defaults enabled per user request; it can be disabled and does not reset after queueing. Every request freezes its authorization and must match one of the exact profiles in the [native compatibility table](docs/phase-2.md#compatibility-evidence-and-limitations).
 
 Missing/mismatched evidence disables native reads with `UnsupportedBuild`; there is no config bypass. Matching only permits explicit experimental captures—it is not a native-memory safety certification. Disabling the session checkbox blocks new native captures with `NativeOptInRequired`; use Cancel to stop already-queued work. Game Context, Nearby Objects, Selected Target and Sheet Row do not require native authorization. Never change the profile simply to silence a mismatch; re-review and validate layouts first.
 
